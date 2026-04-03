@@ -4,7 +4,9 @@ const cors = require('cors');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: process.env.VERCEL_URL // Your frontend URL
+}));
 app.use(express.json());
 
 // Connect DB
