@@ -32,7 +32,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/admin', require('./routes/admin'));
 
 // Users
-app.use('/api/users'', require('./routes/users'));
+app.use('/api/users', require('./routes/users'));
 
 // Habits
 app.use('/api/habits', require('./routes/habits'));
