@@ -15,11 +15,32 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.log(err));
 
 // Routes
+
+// Health check endpoint (used by Render/Railway for uptime monitoring)
+app.get('/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    pid: process.pid,
+    uptime: Math.round(process.uptime()),
+    rooms: rooms.size,
+    env: NODE_ENV,
+  });
+});
+// auth'
 app.use('/api/auth', require('./routes/auth'));
+
+// Admin
 app.use('/api/admin', require('./routes/admin'));
-app.use('/api/users', require('./routes/users'));
+
+// Users
+app.use('/api/users'', require('./routes/users'));a
+
+// Habits
 app.use('/api/habits', require('./routes/habits'));
+
+// Stats
 app.use('/api/stats', require('./routes/stats'));
+
 // Public route for fetching system messages
 app.get('/api/system-message', async (req, res) => {
   try {
