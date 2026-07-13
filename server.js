@@ -21,8 +21,7 @@ app.get('/health', (req, res) => {
   res.json({
     status: 'ok',
     pid: process.pid,
-    uptime: Math.round(process.uptime()),
-    env: NODE_ENV,
+    uptime: Math.round(process.uptime())
   });
 });
 // auth'
