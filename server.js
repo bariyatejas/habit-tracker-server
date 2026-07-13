@@ -1,4 +1,4 @@
-const express = require('express');
+users'ress = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
@@ -32,7 +32,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/admin', require('./routes/admin'));
 
 // Users
-app.use('/api/users'', require('./routes/users'));a
+app.use('/api/users'', require('./routes/users'));
 
 // Habits
 app.use('/api/habits', require('./routes/habits'));
