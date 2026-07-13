@@ -22,7 +22,6 @@ app.get('/health', (req, res) => {
     status: 'ok',
     pid: process.pid,
     uptime: Math.round(process.uptime()),
-    rooms: rooms.size,
     env: NODE_ENV,
   });
 });
